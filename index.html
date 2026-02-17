@@ -1,0 +1,142 @@
+
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Laboratorio 2 - Eventos en JavaScript</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #b783c1; }
+    h1 { text-align: center; color: #333; }
+
+    .contenedor {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .evento {
+      width: 40%; /* más pequeño, dos por fila */
+      border: 2px solid #333;
+      padding: 15px;
+      margin: 10px;
+      text-align: center;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+    }
+
+    #evento1 { background-color: #e591ca; }   /* rojo */
+    #evento2 { background-color: #135683; }   /* azul */
+    #evento3 { background-color: #61d090; }   /* verde */
+    #evento4 { background-color: #f39c12; }   /* naranja */
+    #evento5 { background-color: #bb8bce; }   /* morado */
+    #evento6 { background-color: #1abc9c; }   /* turquesa */
+    #evento7 { background-color: #3ad1e5; }   /* gris oscuro */
+    #evento8 { background-color: #ad6a6a; }   /* naranja fuerte */
+
+    input, textarea, button {
+      margin-top: 8px;
+      padding: 6px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      width: 90%;
+    }
+    button { background-color: #27ae60; color: white; cursor: pointer; }
+    button:hover { background-color: #2ecc71; }
+    p { margin-top: 8px; font-size: 14px; color: #fff; }
+  </style>
+</head>
+<body>
+  <h1>Mis Eventos en JavaScript</h1>
+    <h1>Francisca</h1>
+
+
+  <div class="contenedor">
+    <div class="evento" id="evento1">
+      Click aquí
+      <input type="text" placeholder="Escribe algo...">
+      <p>Este evento detecta un click.</p>
+    </div>
+
+    <div class="evento" id="evento2">
+      Doble click aquí
+      <input type="text" placeholder="Escribe algo...">
+      <p>Este evento detecta doble click.</p>
+    </div>
+
+    <div class="evento" id="evento3">
+      Pasa el mouse aquí
+      <textarea placeholder="Escribe algo..."></textarea>
+      <p>Este evento detecta el mouse encima.</p>
+    </div>
+
+    <div class="evento" id="evento4">
+      Escribe en el cuadro
+      <input type="text" id="evento4Input" placeholder="Escribe algo...">
+      <p>Este evento detecta texto ingresado.</p>
+    </div>
+
+    <div class="evento" id="evento5">
+      Presiona una tecla
+      <input type="text" placeholder="Escribe algo...">
+      <p>Este evento detecta teclas presionadas.</p>
+    </div>
+
+    <div class="evento" id="evento6">
+      Carga la página
+      <textarea placeholder="Escribe algo..."></textarea>
+      <p>Este evento detecta la carga inicial.</p>
+    </div>
+
+    <div class="evento" id="evento7">
+      Haz scroll
+      <input type="text" placeholder="Escribe algo...">
+      <p>Este evento detecta movimiento de scroll.</p>
+    </div>
+
+    <div class="evento" id="evento8">
+      Envía el formulario
+      <form id="evento8Form">
+        <input type="text" placeholder="Tu nombre">
+        <button type="submit">Enviar</button>
+      </form>
+      <p>Este evento detecta envío de formulario.</p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("evento1").addEventListener("click", () => {
+      alert("Evento 1: Click detectado");
+    });
+
+    document.getElementById("evento2").addEventListener("dblclick", () => {
+      alert("Evento 2: Doble click detectado");
+    });
+
+    document.getElementById("evento3").addEventListener("mouseover", () => {
+      alert("Evento 3: Mouse sobre el elemento");
+    });
+
+    document.getElementById("evento4Input").addEventListener("input", () => {
+      console.log("Evento 4: Texto ingresado");
+    });
+
+    document.addEventListener("keydown", () => {
+      alert("Evento 5: Tecla presionada");
+    });
+
+    window.addEventListener("load", () => {
+      console.log("Evento 6: Página cargada");
+    });
+
+    window.addEventListener("scroll", () => {
+      console.log("Evento 7: Scroll detectado");
+    });
+
+    document.getElementById("evento8Form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Evento 8: Formulario enviado");
+    });
+  </script>
+</body>
+</html>
